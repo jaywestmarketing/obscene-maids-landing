@@ -12,7 +12,6 @@ export default function ObsceneMaidsLanding() {
   const [frequency, setFrequency] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [waitlistCount, setWaitlistCount] = useState(947);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -103,7 +102,7 @@ export default function ObsceneMaidsLanding() {
             <div className="proof-item">
               <Users className="proof-icon" />
               <span>
-                <span className="text-gold">{waitlistCount.toLocaleString()}</span> on waitlist
+                Waiting list <span className="text-gold">open</span>
               </span>
             </div>
             <div className="proof-dot"></div>
@@ -135,7 +134,7 @@ export default function ObsceneMaidsLanding() {
           </div>
           
           <p className="launch-info">
-            Launching February 2025 • First 100 clients get 20% off
+            Coming soon • First 100 clients get 20% off
           </p>
         </div>
         
@@ -306,7 +305,7 @@ export default function ObsceneMaidsLanding() {
                   Join the <span className="text-gold">Waiting List</span>
                 </h3>
                 <p className="waitlist-subtitle">Be among the first to experience Obscene Maids</p>
-                <p className="waitlist-offer">First 100 clients get 20% off • Launching February 2025</p>
+                <p className="waitlist-offer">First 100 clients get 20% off • Coming soon</p>
               </div>
 
               <form onSubmit={handleSubmit} className="waitlist-form">
@@ -377,8 +376,8 @@ export default function ObsceneMaidsLanding() {
               <p className="success-subtitle">You're officially on the waitlist!</p>
               <div className="success-card">
                 <div className="position-label">Your Position</div>
-                <div className="position-number">#{waitlistCount}</div>
-                <p className="position-note">We'll email you when booking opens (February 15, 2025)</p>
+                <div className="position-number">You're in</div>
+                <p className="position-note">We'll email you when booking opens</p>
               </div>
               <div className="referral-section">
                 <p className="referral-question">Want to skip the line?</p>
@@ -479,7 +478,7 @@ export default function ObsceneMaidsLanding() {
             Your Time Starts <span className="text-gold">Now</span>
           </h3>
           <p className="final-cta-subtitle">
-            Join {waitlistCount.toLocaleString()} others on the waitlist for Vegas' most exclusive cleaning service
+            Join the waiting list for Vegas' most exclusive cleaning service
           </p>
           <div className="cta-stack">
             <ApkButton />
@@ -493,7 +492,7 @@ export default function ObsceneMaidsLanding() {
             )}
           </div>
           <p className="final-cta-note">
-            Launching February 2025 • Limited to first 100 clients
+            Coming soon • Limited to first 100 clients
           </p>
         </div>
       </section>
@@ -509,7 +508,7 @@ export default function ObsceneMaidsLanding() {
           </div>
           
           <div className="footer-info">
-            <p>© 2025 RealE Technology Solutions LLC. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} RealE Technology Solutions LLC. All rights reserved.</p>
             <p>Licensed & Insured Business</p>
           </div>
           

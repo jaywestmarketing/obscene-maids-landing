@@ -49,7 +49,6 @@ export default function Document() {
               image: 'https://obscenemaids.com/logo.png',
               '@id': 'https://obscenemaids.com',
               url: 'https://obscenemaids.com',
-              telephone: '+1-702-555-0100',
               priceRange: '$130-$300',
               address: {
                 '@type': 'PostalAddress',
