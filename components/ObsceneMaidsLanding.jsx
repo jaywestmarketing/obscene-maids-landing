@@ -486,6 +486,11 @@ export default function ObsceneMaidsLanding() {
             <a href="#waitlist" className="cta-secondary">
               Join the Waiting List
             </a>
+            {apkNotice && (
+              <p className="form-notice" role="status">
+                The Android app download is coming soon. Join the waiting list to hear first.
+              </p>
+            )}
           </div>
           <p className="final-cta-note">
             Launching February 2025 • Limited to first 100 clients
