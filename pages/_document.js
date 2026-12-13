@@ -5,8 +5,8 @@ export default function Document() {
     <Html lang="en">
       <Head>
         {/* Primary Meta Tags */}
-        <meta name="title" content="Premium Cleaning Service Las Vegas | Licensed & Insured | Obscene Maids" />
-        <meta name="description" content="Professional cleaning service in Las Vegas. Licensed, insured, background-checked contractors. Unique approach to luxury home services. Book online today." />
+        <meta name="title" content="Premium Cleaning Service Las Vegas | Book Through the App | Obscene Maids" />
+        <meta name="description" content="Professional cleaning service in Las Vegas. Background-checked contractors. Unique approach to luxury home services. Book through the Obscene Maids app." />
         <meta name="keywords" content="cleaning service las vegas, premium cleaning vegas, professional cleaning, luxury home services, licensed cleaning vegas" />
         <meta name="robots" content="index, follow" />
         <meta name="language" content="English" />
@@ -16,7 +16,7 @@ export default function Document() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://obscenemaids.com/" />
         <meta property="og:title" content="Premium Cleaning Service Las Vegas | Obscene Maids" />
-        <meta property="og:description" content="Professional cleaning service in Las Vegas. Licensed, insured, background-checked contractors. Unique approach to luxury home services." />
+        <meta property="og:description" content="Professional cleaning service in Las Vegas. Background-checked contractors. Unique approach to luxury home services." />
         <meta property="og:image" content="https://obscenemaids.com/og-image.jpg" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content="Obscene Maids" />
@@ -25,7 +25,7 @@ export default function Document() {
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content="https://obscenemaids.com/" />
         <meta property="twitter:title" content="Premium Cleaning Service Las Vegas | Obscene Maids" />
-        <meta property="twitter:description" content="Professional cleaning service in Las Vegas. Licensed, insured, background-checked contractors." />
+        <meta property="twitter:description" content="Professional cleaning service in Las Vegas. Background-checked contractors." />
         <meta property="twitter:image" content="https://obscenemaids.com/twitter-image.jpg" />
         
         {/* Geo Tags */}
@@ -49,7 +49,6 @@ export default function Document() {
               image: 'https://obscenemaids.com/logo.png',
               '@id': 'https://obscenemaids.com',
               url: 'https://obscenemaids.com',
-              telephone: '+1-702-555-0100',
               priceRange: '$130-$300',
               address: {
                 '@type': 'PostalAddress',
@@ -98,7 +97,7 @@ export default function Document() {
                   name: 'What services do you provide?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'We provide professional cleaning services for homes and apartments. Our contractors are background-checked and insured. Services include vacuuming, dusting, bathroom cleaning, kitchen cleaning, and general home maintenance.',
+                    text: 'We provide professional cleaning services for homes and apartments. Our contractors are background-checked. Services include vacuuming, dusting, bathroom cleaning, kitchen cleaning, and general home maintenance.',
                   },
                 },
                 {
@@ -114,15 +113,15 @@ export default function Document() {
                   name: 'Are contractors background checked?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Yes. Every contractor undergoes comprehensive background checks including criminal history and sex offender registry verification. We also carry $2M liability insurance.',
+                    text: 'Yes. Every contractor undergoes comprehensive background checks including criminal history and sex offender registry verification.',
                   },
                 },
                 {
                   '@type': 'Question',
-                  name: 'Can I book online?',
+                  name: 'How do I book?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Yes. Our platform allows you to book services online in under 60 seconds. Choose your preferred time, pay securely, and receive instant confirmation.',
+                    text: 'Book through the Obscene Maids app in under 60 seconds. Choose your preferred time, pay securely, and receive instant confirmation.',
                   },
                 },
                 {

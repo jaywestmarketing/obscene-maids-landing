@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Check, Shield, CreditCard, MapPin, Star, Users, Lock, Zap, Clock, Award } from 'lucide-react';
+import { Check, Shield, CreditCard, MapPin, Star, Users, Lock, Zap, Clock, Award, Download } from 'lucide-react';
+
+// TODO(Joe): put the Android APK link here once the APK is found.
+// While it is empty, the download buttons show a "coming soon" note instead.
+const APK_DOWNLOAD_URL = '';
 
 export default function ObsceneMaidsLanding() {
   const [email, setEmail] = useState('');
@@ -8,7 +12,6 @@ export default function ObsceneMaidsLanding() {
   const [frequency, setFrequency] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [waitlistCount, setWaitlistCount] = useState(947);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -19,38 +22,35 @@ export default function ObsceneMaidsLanding() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const response = await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          type: 'customer',
-          city,
-          income,
-          frequency,
-          utmSource: new URLSearchParams(window.location.search).get('utm_source'),
-          utmMedium: new URLSearchParams(window.location.search).get('utm_medium'),
-          utmCampaign: new URLSearchParams(window.location.search).get('utm_campaign'),
-        })
-      });
-      
-      const data = await response.json();
-      
-      if (data.success) {
-        setSubmitted(true);
-        setWaitlistCount(data.waitlistPosition || waitlistCount + 1);
-      }
-    } catch (error) {
-      console.error('Subscription failed:', error);
-      alert('Something went wrong. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+  // Waiting-list form: front end only for now.
+  // TODO(Joe): connect the waiting-list back end here (form service + credentials).
+  // Until then nothing is sent anywhere; the visitor sees a "coming soon" note.
+  const [formNotice, setFormNotice] = useState('');
+
+  const [apkNotice, setApkNotice] = useState(false);
+
+  const handleApkClick = (e) => {
+    if (!APK_DOWNLOAD_URL) {
+      e.preventDefault();
+      setApkNotice(true);
     }
+  };
+
+  const ApkButton = ({ className = 'cta-button apk-button' }) => (
+    <a
+      href={APK_DOWNLOAD_URL || '#get-the-app'}
+      className={className}
+      onClick={handleApkClick}
+      {...(APK_DOWNLOAD_URL ? { download: true } : {})}
+    >
+      <Download className="apk-icon" aria-hidden="true" />
+      Download the Android App
+    </a>
+  );
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormNotice('Thanks! Our waiting list opens soon. Your details were not sent yet.');
   };
 
   return (
@@ -64,8 +64,12 @@ export default function ObsceneMaidsLanding() {
             </div>
             <h1 className="logo-text">OBSCENE MAIDS</h1>
           </div>
-          <a href="#waitlist" className="cta-button-small">
-            Join Waitlist
+          <a
+            href={APK_DOWNLOAD_URL || '#get-the-app'}
+            className="cta-button-small"
+            onClick={handleApkClick}
+          >
+            Get the App
           </a>
         </div>
       </header>
@@ -74,7 +78,7 @@ export default function ObsceneMaidsLanding() {
       <section className="hero">
         <div className="hero-bg-effects">
           <div className="bg-circle gold"></div>
-          <div className="bg-circle crimson"></div>
+          <div className="bg-circle orange"></div>
         </div>
         
         <div className="hero-content">
@@ -98,14 +102,14 @@ export default function ObsceneMaidsLanding() {
             <div className="proof-item">
               <Users className="proof-icon" />
               <span>
-                <span className="text-gold">{waitlistCount.toLocaleString()}</span> on waitlist
+                Waiting list <span className="text-gold">open</span>
               </span>
             </div>
             <div className="proof-dot"></div>
             <div className="proof-item">
               <Shield className="proof-icon" />
               <span>
-                <span className="text-gold">$2M</span> insured
+                <span className="text-gold">Background</span> checked
               </span>
             </div>
             <div className="proof-dot"></div>
@@ -117,12 +121,21 @@ export default function ObsceneMaidsLanding() {
             </div>
           </div>
           
-          <a href="#waitlist" className="cta-button">
-            Join Exclusive Waitlist
-          </a>
+          <p className="app-only-note">Book through the Obscene Maids app</p>
+          <div className="cta-stack" id="get-the-app">
+            <ApkButton />
+            <a href="#waitlist" className="cta-secondary">
+              Join the Waiting List
+            </a>
+            {apkNotice && (
+              <p className="form-notice" role="status">
+                The Android app download is coming soon. Join the waiting list to hear first.
+              </p>
+            )}
+          </div>
           
           <p className="launch-info">
-            Launching February 2025 • First 100 clients get 20% off
+            Coming soon • The first 20 clients who join the waiting list get 7% off
           </p>
         </div>
         
@@ -150,7 +163,7 @@ export default function ObsceneMaidsLanding() {
             </div>
             
             <div className="value-card">
-              <div className="value-number crimson">$1,250</div>
+              <div className="value-number orange">$1,250</div>
               <div className="value-text">Lost productivity value every month</div>
             </div>
             
@@ -191,7 +204,7 @@ export default function ObsceneMaidsLanding() {
               {
                 icon: CreditCard,
                 title: 'Secure Payments',
-                description: 'Book and pay online through our encrypted platform. No cash, no awkwardness'
+                description: 'Book and pay in the Obscene Maids app. No cash, no awkwardness'
               },
               {
                 icon: MapPin,
@@ -205,8 +218,8 @@ export default function ObsceneMaidsLanding() {
               },
               {
                 icon: Star,
-                title: '$2M Coverage',
-                description: 'Fully licensed and insured with comprehensive liability protection'
+                title: 'App-Only Booking',
+                description: 'Everything happens in the Obscene Maids app, from booking to payment'
               }
             ].map((feature, index) => (
               <div key={index} className="feature-card">
@@ -277,7 +290,7 @@ export default function ObsceneMaidsLanding() {
           </div>
 
           <div className="pricing-note">
-            All plans include background-checked contractors, full insurance, and 24/7 support
+            All plans include background-checked contractors and 24/7 support
           </div>
         </div>
       </section>
@@ -290,10 +303,10 @@ export default function ObsceneMaidsLanding() {
               <div className="waitlist-header">
                 <div className="header-accent-bar"></div>
                 <h3 className="waitlist-title">
-                  Join the <span className="text-gold">Waitlist</span>
+                  Join the <span className="text-gold">Waiting List</span>
                 </h3>
                 <p className="waitlist-subtitle">Be among the first to experience Obscene Maids</p>
-                <p className="waitlist-offer">First 100 clients get 20% off • Launching February 2025</p>
+                <p className="waitlist-offer">The first 20 clients who sign up here get 7% off • Coming soon</p>
               </div>
 
               <form onSubmit={handleSubmit} className="waitlist-form">
@@ -343,8 +356,12 @@ export default function ObsceneMaidsLanding() {
                   disabled={isSubmitting}
                   className="form-submit"
                 >
-                  {isSubmitting ? 'Joining...' : 'Join Exclusive Waitlist'}
+                  Join the Waiting List
                 </button>
+
+                {formNotice && (
+                  <p className="form-notice" role="status">{formNotice}</p>
+                )}
 
                 <p className="form-privacy">
                   We respect your privacy. Unsubscribe anytime. Your data is encrypted and never shared.
@@ -360,8 +377,8 @@ export default function ObsceneMaidsLanding() {
               <p className="success-subtitle">You're officially on the waitlist!</p>
               <div className="success-card">
                 <div className="position-label">Your Position</div>
-                <div className="position-number">#{waitlistCount}</div>
-                <p className="position-note">We'll email you when booking opens (February 15, 2025)</p>
+                <div className="position-number">You're in</div>
+                <p className="position-note">We'll email you when the app opens for booking</p>
               </div>
               <div className="referral-section">
                 <p className="referral-question">Want to skip the line?</p>
@@ -396,7 +413,7 @@ export default function ObsceneMaidsLanding() {
             <div className="stat-item">
               <div className="stat-number">&lt;60s</div>
               <div className="stat-label">Booking Time</div>
-              <p className="stat-note">Book online in under a minute</p>
+              <p className="stat-note">Book in the app in under a minute</p>
             </div>
           </div>
         </div>
@@ -415,11 +432,11 @@ export default function ObsceneMaidsLanding() {
             {[
               {
                 q: 'Is this legal?',
-                a: 'Yes. Obscene Maids is a fully licensed and insured business operating in compliance with Nevada regulations. This is a professional cleaning service - legal and strictly cleaning-focused.'
+                a: 'Yes. Obscene Maids is a licensed business operating in compliance with Nevada regulations. This is a professional cleaning service - legal and strictly cleaning-focused.'
               },
               {
                 q: 'How does booking work?',
-                a: 'Book online in under 60 seconds. Choose your preferred time, pay securely with credit card, and receive confirmation instantly. No phone calls required.'
+                a: 'Book in the Obscene Maids app in under 60 seconds. Choose your preferred time, pay securely with credit card, and receive confirmation instantly. No phone calls required.'
               },
               {
                 q: 'Are contractors background-checked?',
@@ -462,13 +479,22 @@ export default function ObsceneMaidsLanding() {
             Your Time Starts <span className="text-gold">Now</span>
           </h3>
           <p className="final-cta-subtitle">
-            Join {waitlistCount.toLocaleString()} others on the waitlist for Vegas' most exclusive cleaning service
+            Join the waiting list for Vegas' most exclusive cleaning service
           </p>
-          <a href="#waitlist" className="cta-button">
-            Join Waitlist Now
-          </a>
+          <p className="app-only-note">Book through the Obscene Maids app</p>
+          <div className="cta-stack">
+            <ApkButton />
+            <a href="#waitlist" className="cta-secondary">
+              Join the Waiting List
+            </a>
+            {apkNotice && (
+              <p className="form-notice" role="status">
+                The Android app download is coming soon. Join the waiting list to hear first.
+              </p>
+            )}
+          </div>
           <p className="final-cta-note">
-            Launching February 2025 • Limited to first 100 clients
+            Coming soon • 7% off for the first 20 clients on the waiting list
           </p>
         </div>
       </section>
@@ -484,8 +510,8 @@ export default function ObsceneMaidsLanding() {
           </div>
           
           <div className="footer-info">
-            <p>© 2025 RealE Technology Solutions LLC. All rights reserved.</p>
-            <p>Licensed & Insured Business</p>
+            <p>© {new Date().getFullYear()} RealE Technology Solutions LLC. All rights reserved.</p>
+            <p>Licensed Business</p>
           </div>
           
           <div className="footer-links">

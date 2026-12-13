@@ -1,0 +1,369 @@
+/*
+ * Obscene Maids theme: black background under one flat, semi-opaque white overlay,
+ * with gold and orange framed panels. Loaded after landing-page-styles.css; it
+ * overrides colors, frames and the phone layout only, so the section layout stays.
+ */
+:root {
+  --om-black: #000000;
+  --om-overlay: rgba(255, 255, 255, 0.10);   /* flat white overlay, no gradient */
+  --om-gold: #D4AF37;
+  --om-yellow: #F4D03F;
+  --om-orange: #FF7A00;
+  --om-frame: rgba(212, 175, 55, 0.55);
+  --om-panel: rgba(0, 0, 0, 0.62);
+  --om-button: linear-gradient(135deg, #F4D03F 0%, #FFB020 45%, #FF7A00 100%);   /* yellow to orange */
+  --om-button-hover: linear-gradient(135deg, #F4D03F 0%, #FF9A1F 40%, #E85D04 100%);
+}
+
+/* ---------- Page: black, with one even white overlay on top ---------- */
+html,
+body,
+.landing-page {
+  background-color: var(--om-black);
+  background-image: linear-gradient(var(--om-overlay), var(--om-overlay));
+  background-attachment: fixed;
+}
+
+.hero,
+.value-section,
+.features-section,
+.pricing-section,
+.waitlist-section,
+.trust-section,
+.faq-section,
+.final-cta-section {
+  background: transparent;
+}
+
+.hero-bg-effects {
+  display: none;
+}
+
+.text-orange,
+.value-number.orange {
+  color: var(--om-orange);
+}
+
+/* ---------- Header and footer ---------- */
+.header,
+.header.scrolled {
+  background: rgba(0, 0, 0, 0.88);
+  border-bottom: 1px solid var(--om-frame);
+}
+
+.footer {
+  background: #000;
+  border-top: 1px solid var(--om-frame);
+}
+
+/* ---------- Buttons: yellow to orange ---------- */
+.cta-button,
+.cta-button-small,
+.cta-secondary,
+.form-submit,
+.referral-button,
+.popular-badge {
+  background: var(--om-button);
+  color: #000;
+  border: none;
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.3);
+}
+
+.cta-button:hover,
+.cta-button-small:hover,
+.cta-secondary:hover,
+.cta-secondary:focus-visible,
+.form-submit:hover:not(:disabled),
+.referral-button:hover {
+  background: var(--om-button-hover);
+  color: #000;
+  box-shadow: 0 10px 28px rgba(255, 122, 0, 0.45);
+}
+
+.logo-icon,
+.footer-logo-icon,
+.feature-icon-wrapper,
+.success-icon-wrapper,
+.hero-accent-bar,
+.header-accent-bar,
+.final-cta-accent-bar,
+.proof-dot,
+.scroll-dot {
+  background: var(--om-button);
+}
+
+/* ---------- Obscene Maids frames: gold line, inner rule, yellow and orange corner brackets ---------- */
+.hero-content,
+.final-cta-content,
+.value-card,
+.feature-card,
+.pricing-card,
+.success-card,
+.faq-item {
+  position: relative;
+  background: var(--om-panel);
+  border: 1px solid var(--om-frame);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 6px rgba(212, 175, 55, 0.22),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.value-card::before,
+.feature-card::before,
+.pricing-card::before,
+.success-card::before,
+.faq-item::before,
+.hero-content::after,
+.final-cta-content::after,
+.value-card::after,
+.feature-card::after,
+.pricing-card::after,
+.success-card::after,
+.faq-item::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.value-card::before,
+.feature-card::before,
+.pricing-card::before,
+.success-card::before,
+.faq-item::before {
+  top: -2px;
+  left: -2px;
+  border-top: 3px solid var(--om-yellow);
+  border-left: 3px solid var(--om-yellow);
+}
+
+.hero-content::after,
+.final-cta-content::after,
+.value-card::after,
+.feature-card::after,
+.pricing-card::after,
+.success-card::after,
+.faq-item::after {
+  right: -2px;
+  bottom: -2px;
+  border-right: 3px solid var(--om-orange);
+  border-bottom: 3px solid var(--om-orange);
+}
+
+.hero-content,
+.final-cta-content {
+  padding: 56px 32px;
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.hero-content::after,
+.final-cta-content::after {
+  width: 44px;
+  height: 44px;
+  border-width: 4px;
+}
+
+.faq-item::before,
+.faq-item::after {
+  width: 16px;
+  height: 16px;
+}
+
+.value-card:hover,
+.feature-card:hover,
+.faq-item:hover {
+  border-color: var(--om-orange);
+}
+
+.pricing-card:hover {
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 6px rgba(255, 122, 0, 0.3),
+    0 16px 36px rgba(255, 122, 0, 0.2);
+}
+
+.pricing-card.popular {
+  border: 1px solid var(--om-orange);
+}
+
+/* ---------- Form ---------- */
+.form-input {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--om-frame);
+  border-radius: 2px;
+}
+
+.form-input:focus {
+  border-color: var(--om-orange);
+  box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.18);
+}
+
+.form-notice {
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 122, 0, 0.6);
+  background: rgba(255, 122, 0, 0.1);
+  color: #FFB066;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Calls to action: APK download first, waiting list second ---------- */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.cta-stack .cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.apk-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ---------- Mobile first (Android phone widths) ---------- */
+@media (max-width: 640px) {
+  .header-content {
+    padding: 10px 14px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .cta-button-small {
+    padding: 10px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 96px 0 56px;
+  }
+
+  .hero-content {
+    margin: 0 14px;
+    padding: 32px 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(38px, 12vw, 52px);
+    line-height: 1.05;
+  }
+
+  .hero-subtitle {
+    font-size: 19px;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .social-proof {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .cta-button {
+    min-height: 56px;
+    padding: 16px 20px;
+    font-size: 17px;
+  }
+
+  .scroll-indicator {
+    display: none;
+  }
+
+  .section-title,
+  .waitlist-title,
+  .final-cta-title {
+    font-size: clamp(30px, 9vw, 40px);
+  }
+
+  .trust-title {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+  }
+
+  .value-grid,
+  .features-grid,
+  .pricing-grid,
+  .trust-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .value-number,
+  .position-number {
+    font-size: 48px;
+  }
+
+  .stat-number {
+    font-size: 44px;
+  }
+
+  .plan-price {
+    font-size: 40px;
+  }
+
+  .final-cta-content {
+    margin: 0 14px;
+    padding: 36px 18px;
+  }
+
+  .form-input,
+  .form-submit {
+    min-height: 52px;
+    font-size: 16px; /* stops phones zooming in on focus */
+  }
+}
+
+.app-only-note {
+  margin: 8px auto 14px;
+  color: #F4D03F;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  text-align: center;
+}
