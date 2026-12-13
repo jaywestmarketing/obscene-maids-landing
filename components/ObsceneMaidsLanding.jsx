@@ -121,6 +121,7 @@ export default function ObsceneMaidsLanding() {
             </div>
           </div>
           
+          <p className="app-only-note">Book through the Obscene Maids app</p>
           <div className="cta-stack" id="get-the-app">
             <ApkButton />
             <a href="#waitlist" className="cta-secondary">
@@ -134,7 +135,7 @@ export default function ObsceneMaidsLanding() {
           </div>
           
           <p className="launch-info">
-            Coming soon • First 100 clients get 20% off
+            Coming soon • The first 20 clients who join the waiting list get 7% off
           </p>
         </div>
         
@@ -203,7 +204,7 @@ export default function ObsceneMaidsLanding() {
               {
                 icon: CreditCard,
                 title: 'Secure Payments',
-                description: 'Book and pay online through our encrypted platform. No cash, no awkwardness'
+                description: 'Book and pay in the Obscene Maids app. No cash, no awkwardness'
               },
               {
                 icon: MapPin,
@@ -305,7 +306,7 @@ export default function ObsceneMaidsLanding() {
                   Join the <span className="text-gold">Waiting List</span>
                 </h3>
                 <p className="waitlist-subtitle">Be among the first to experience Obscene Maids</p>
-                <p className="waitlist-offer">First 100 clients get 20% off • Coming soon</p>
+                <p className="waitlist-offer">The first 20 clients who sign up here get 7% off • Coming soon</p>
               </div>
 
               <form onSubmit={handleSubmit} className="waitlist-form">
@@ -377,7 +378,7 @@ export default function ObsceneMaidsLanding() {
               <div className="success-card">
                 <div className="position-label">Your Position</div>
                 <div className="position-number">You're in</div>
-                <p className="position-note">We'll email you when booking opens</p>
+                <p className="position-note">We'll email you when the app opens for booking</p>
               </div>
               <div className="referral-section">
                 <p className="referral-question">Want to skip the line?</p>
@@ -412,7 +413,7 @@ export default function ObsceneMaidsLanding() {
             <div className="stat-item">
               <div className="stat-number">&lt;60s</div>
               <div className="stat-label">Booking Time</div>
-              <p className="stat-note">Book online in under a minute</p>
+              <p className="stat-note">Book in the app in under a minute</p>
             </div>
           </div>
         </div>
@@ -435,7 +436,7 @@ export default function ObsceneMaidsLanding() {
               },
               {
                 q: 'How does booking work?',
-                a: 'Book online in under 60 seconds. Choose your preferred time, pay securely with credit card, and receive confirmation instantly. No phone calls required.'
+                a: 'Book in the Obscene Maids app in under 60 seconds. Choose your preferred time, pay securely with credit card, and receive confirmation instantly. No phone calls required.'
               },
               {
                 q: 'Are contractors background-checked?',
@@ -480,6 +481,7 @@ export default function ObsceneMaidsLanding() {
           <p className="final-cta-subtitle">
             Join the waiting list for Vegas' most exclusive cleaning service
           </p>
+          <p className="app-only-note">Book through the Obscene Maids app</p>
           <div className="cta-stack">
             <ApkButton />
             <a href="#waitlist" className="cta-secondary">
@@ -492,7 +494,7 @@ export default function ObsceneMaidsLanding() {
             )}
           </div>
           <p className="final-cta-note">
-            Coming soon • Limited to first 100 clients
+            Coming soon • 7% off for the first 20 clients on the waiting list
           </p>
         </div>
       </section>

@@ -6,7 +6,7 @@ export default function Document() {
       <Head>
         {/* Primary Meta Tags */}
         <meta name="title" content="Premium Cleaning Service Las Vegas | Licensed & Insured | Obscene Maids" />
-        <meta name="description" content="Professional cleaning service in Las Vegas. Licensed, insured, background-checked contractors. Unique approach to luxury home services. Book online today." />
+        <meta name="description" content="Professional cleaning service in Las Vegas. Licensed, insured, background-checked contractors. Unique approach to luxury home services. Book through the Obscene Maids app." />
         <meta name="keywords" content="cleaning service las vegas, premium cleaning vegas, professional cleaning, luxury home services, licensed cleaning vegas" />
         <meta name="robots" content="index, follow" />
         <meta name="language" content="English" />
@@ -118,10 +118,10 @@ export default function Document() {
                 },
                 {
                   '@type': 'Question',
-                  name: 'Can I book online?',
+                  name: 'How do I book?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Yes. Our platform allows you to book services online in under 60 seconds. Choose your preferred time, pay securely, and receive instant confirmation.',
+                    text: 'Book through the Obscene Maids app in under 60 seconds. Choose your preferred time, pay securely, and receive instant confirmation.',
                   },
                 },
                 {
