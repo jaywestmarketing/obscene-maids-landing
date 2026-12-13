@@ -1,5 +1,5 @@
 /*
- * Obscene Maids theme: near-opaque white page with black, orange and gold accents.
+ * Obscene Maids theme: black page under a semi-opaque white overlay, with black, orange and gold accents.
  * Loaded after landing-page-styles.css; it overrides colors and the phone layout
  * only, so the original section layout stays the same.
  */
@@ -18,18 +18,18 @@
   --om-button-hover: linear-gradient(135deg, #F4D03F 0%, #FF9A1F 40%, #E85D04 100%);
 }
 
-/* ---------- Whole-page background: gold and orange imagery under a near-opaque white layer ---------- */
+/* ---------- Whole-page background: black base with gold/orange glows, under a semi-opaque white overlay ---------- */
 html,
 body,
 .landing-page {
   color: var(--om-text);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.94) 100%),
-    radial-gradient(circle at 15% 10%, rgba(255, 122, 0, 0.55), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.6), transparent 40%),
-    radial-gradient(circle at 20% 70%, rgba(212, 175, 55, 0.5), transparent 45%),
-    radial-gradient(circle at 80% 90%, rgba(255, 122, 0, 0.45), transparent 45%),
-    #ffffff;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0.86) 100%),
+    radial-gradient(circle at 15% 10%, rgba(255, 122, 0, 0.9), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.9), transparent 40%),
+    radial-gradient(circle at 20% 70%, rgba(212, 175, 55, 0.8), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(255, 122, 0, 0.8), transparent 45%),
+    #000000;
   background-attachment: fixed;
 }
 
