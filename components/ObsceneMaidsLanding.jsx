@@ -109,7 +109,7 @@ export default function ObsceneMaidsLanding() {
             <div className="proof-item">
               <Shield className="proof-icon" />
               <span>
-                <span className="text-gold">$2M</span> insured
+                <span className="text-gold">Background</span> checked
               </span>
             </div>
             <div className="proof-dot"></div>
@@ -218,8 +218,8 @@ export default function ObsceneMaidsLanding() {
               },
               {
                 icon: Star,
-                title: '$2M Coverage',
-                description: 'Fully licensed and insured with comprehensive liability protection'
+                title: 'See Who Is Insured',
+                description: "Cleaners can choose to get insured as a recommended extra. Each cleaner's profile in the app shows whether they are insured"
               }
             ].map((feature, index) => (
               <div key={index} className="feature-card">
@@ -290,7 +290,7 @@ export default function ObsceneMaidsLanding() {
           </div>
 
           <div className="pricing-note">
-            All plans include background-checked contractors, full insurance, and 24/7 support
+            All plans include background-checked contractors and 24/7 support
           </div>
         </div>
       </section>
@@ -432,7 +432,7 @@ export default function ObsceneMaidsLanding() {
             {[
               {
                 q: 'Is this legal?',
-                a: 'Yes. Obscene Maids is a fully licensed and insured business operating in compliance with Nevada regulations. This is a professional cleaning service - legal and strictly cleaning-focused.'
+                a: 'Yes. Obscene Maids is a licensed business operating in compliance with Nevada regulations. This is a professional cleaning service - legal and strictly cleaning-focused.'
               },
               {
                 q: 'How does booking work?',
@@ -511,7 +511,7 @@ export default function ObsceneMaidsLanding() {
           
           <div className="footer-info">
             <p>© {new Date().getFullYear()} RealE Technology Solutions LLC. All rights reserved.</p>
-            <p>Licensed & Insured Business</p>
+            <p>Licensed Business</p>
           </div>
           
           <div className="footer-links">
