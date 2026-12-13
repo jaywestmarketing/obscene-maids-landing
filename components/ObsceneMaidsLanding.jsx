@@ -218,8 +218,8 @@ export default function ObsceneMaidsLanding() {
               },
               {
                 icon: Star,
-                title: 'See Who Is Insured',
-                description: "Cleaners can choose to get insured as a recommended extra. Each cleaner's profile in the app shows whether they are insured"
+                title: 'App-Only Booking',
+                description: 'Everything happens in the Obscene Maids app, from booking to payment'
               }
             ].map((feature, index) => (
               <div key={index} className="feature-card">
