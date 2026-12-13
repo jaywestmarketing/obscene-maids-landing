@@ -1,35 +1,26 @@
 /*
- * Obscene Maids theme: black page under a semi-opaque white overlay, with black, orange and gold accents.
- * Loaded after landing-page-styles.css; it overrides colors and the phone layout
- * only, so the original section layout stays the same.
+ * Obscene Maids theme: black background under one flat, semi-opaque white overlay,
+ * with gold and orange framed panels. Loaded after landing-page-styles.css; it
+ * overrides colors, frames and the phone layout only, so the section layout stays.
  */
 :root {
-  --om-ink: #111111;
-  --om-text: #2b2b2b;
-  --om-muted: #5c5c5c;
+  --om-black: #000000;
+  --om-overlay: rgba(255, 255, 255, 0.10);   /* flat white overlay, no gradient */
   --om-gold: #D4AF37;
-  --om-gold-deep: #9A7410;      /* gold that reads on white */
+  --om-yellow: #F4D03F;
   --om-orange: #FF7A00;
-  --om-orange-deep: #C2410C;    /* orange that reads on white */
-  --om-line: rgba(212, 175, 55, 0.35);
-  --om-card: rgba(255, 255, 255, 0.92);
-  --om-shadow: 0 10px 30px rgba(17, 17, 17, 0.08);
+  --om-frame: rgba(212, 175, 55, 0.55);
+  --om-panel: rgba(0, 0, 0, 0.62);
   --om-button: linear-gradient(135deg, #F4D03F 0%, #FFB020 45%, #FF7A00 100%);   /* yellow to orange */
   --om-button-hover: linear-gradient(135deg, #F4D03F 0%, #FF9A1F 40%, #E85D04 100%);
 }
 
-/* ---------- Whole-page background: black base with gold/orange glows, under a semi-opaque white overlay ---------- */
+/* ---------- Page: black, with one even white overlay on top ---------- */
 html,
 body,
 .landing-page {
-  color: var(--om-text);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0.86) 100%),
-    radial-gradient(circle at 15% 10%, rgba(255, 122, 0, 0.9), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.9), transparent 40%),
-    radial-gradient(circle at 20% 70%, rgba(212, 175, 55, 0.8), transparent 45%),
-    radial-gradient(circle at 80% 90%, rgba(255, 122, 0, 0.8), transparent 45%),
-    #000000;
+  background-color: var(--om-black);
+  background-image: linear-gradient(var(--om-overlay), var(--om-overlay));
   background-attachment: fixed;
 }
 
@@ -48,102 +39,24 @@ body,
   display: none;
 }
 
-/* ---------- Text ---------- */
-.text-white,
-.hero-title,
-.section-title,
-.waitlist-title,
-.trust-title,
-.final-cta-title,
-.feature-title,
-.faq-question,
-.success-title {
-  color: var(--om-ink);
-}
-
-.text-gold,
-.value-number,
-.plan-price,
-.stat-number,
-.position-number,
-.contact-link {
-  color: var(--om-gold-deep);
-}
-
 .text-orange,
 .value-number.orange {
-  color: var(--om-orange-deep);
+  color: var(--om-orange);
 }
 
-.hero-subtitle,
-.section-subtitle,
-.value-text,
-.value-conclusion p,
-.proof-item,
-.stat-label,
-.referral-question,
-.final-cta-subtitle {
-  color: var(--om-text);
-}
-
-.hero-description,
-.feature-description,
-.plan-name,
-.plan-description,
-.waitlist-subtitle,
-.success-subtitle,
-.position-label,
-.position-note,
-.faq-answer,
-.faq-contact p,
-.footer-links a {
-  color: var(--om-muted);
-}
-
-.launch-info,
-.plan-unit,
-.pricing-note,
-.waitlist-offer,
-.form-privacy,
-.stat-note,
-.referral-note,
-.final-cta-note,
-.footer-info {
-  color: #6b6b6b;
-}
-
-.proof-icon {
-  color: var(--om-orange-deep);
-}
-
-/* ---------- Header ---------- */
+/* ---------- Header and footer ---------- */
 .header,
 .header.scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid var(--om-line);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.88);
+  border-bottom: 1px solid var(--om-frame);
 }
 
-.logo-text,
-.footer-logo-text {
-  color: var(--om-ink);
+.footer {
+  background: #000;
+  border-top: 1px solid var(--om-frame);
 }
 
-.logo-icon,
-.footer-logo-icon,
-.feature-icon-wrapper,
-.success-icon-wrapper {
-  background: var(--om-button);
-}
-
-.logo-icon .icon,
-.feature-icon,
-.icon-small {
-  color: #111;
-}
-
-/* ---------- Buttons: gold to orange ---------- */
+/* ---------- Buttons: yellow to orange ---------- */
 .cta-button,
 .cta-button-small,
 .cta-secondary,
@@ -151,9 +64,9 @@ body,
 .referral-button,
 .popular-badge {
   background: var(--om-button);
-  color: #111;
+  color: #000;
   border: none;
-  box-shadow: 0 6px 18px rgba(255, 122, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.3);
 }
 
 .cta-button:hover,
@@ -163,10 +76,14 @@ body,
 .form-submit:hover:not(:disabled),
 .referral-button:hover {
   background: var(--om-button-hover);
-  color: #111;
-  box-shadow: 0 10px 28px rgba(255, 122, 0, 0.35);
+  color: #000;
+  box-shadow: 0 10px 28px rgba(255, 122, 0, 0.45);
 }
 
+.logo-icon,
+.footer-logo-icon,
+.feature-icon-wrapper,
+.success-icon-wrapper,
 .hero-accent-bar,
 .header-accent-bar,
 .final-cta-accent-bar,
@@ -175,85 +92,129 @@ body,
   background: var(--om-button);
 }
 
-/* ---------- Panels and cards on white ---------- */
+/* ---------- Obscene Maids frames: gold line, inner rule, yellow and orange corner brackets ---------- */
 .hero-content,
-.final-cta-content {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.7) 100%);
-  border: 1px solid var(--om-line);
-  border-radius: 24px;
-  box-shadow: var(--om-shadow);
-  padding: 56px 32px;
-}
-
-.hero-content {
-  margin: 0 16px;
-}
-
+.final-cta-content,
 .value-card,
 .feature-card,
 .pricing-card,
 .success-card,
 .faq-item {
-  background: var(--om-card);
-  border: 1px solid var(--om-line);
-  box-shadow: var(--om-shadow);
+  position: relative;
+  background: var(--om-panel);
+  border: 1px solid var(--om-frame);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 6px rgba(212, 175, 55, 0.22),
+    0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.value-card::before,
+.feature-card::before,
+.pricing-card::before,
+.success-card::before,
+.faq-item::before,
+.hero-content::after,
+.final-cta-content::after,
+.value-card::after,
+.feature-card::after,
+.pricing-card::after,
+.success-card::after,
+.faq-item::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.value-card::before,
+.feature-card::before,
+.pricing-card::before,
+.success-card::before,
+.faq-item::before {
+  top: -2px;
+  left: -2px;
+  border-top: 3px solid var(--om-yellow);
+  border-left: 3px solid var(--om-yellow);
+}
+
+.hero-content::after,
+.final-cta-content::after,
+.value-card::after,
+.feature-card::after,
+.pricing-card::after,
+.success-card::after,
+.faq-item::after {
+  right: -2px;
+  bottom: -2px;
+  border-right: 3px solid var(--om-orange);
+  border-bottom: 3px solid var(--om-orange);
+}
+
+.hero-content,
+.final-cta-content {
+  padding: 56px 32px;
+}
+
+.hero-content::before,
+.final-cta-content::before,
+.hero-content::after,
+.final-cta-content::after {
+  width: 44px;
+  height: 44px;
+  border-width: 4px;
+}
+
+.faq-item::before,
+.faq-item::after {
+  width: 16px;
+  height: 16px;
 }
 
 .value-card:hover,
 .feature-card:hover,
 .faq-item:hover {
-  border-color: rgba(255, 122, 0, 0.55);
+  border-color: var(--om-orange);
 }
 
 .pricing-card:hover {
-  box-shadow: 0 16px 36px rgba(255, 122, 0, 0.18);
+  box-shadow:
+    inset 0 0 0 5px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 6px rgba(255, 122, 0, 0.3),
+    0 16px 36px rgba(255, 122, 0, 0.2);
 }
 
 .pricing-card.popular {
-  border: 2px solid var(--om-orange);
+  border: 1px solid var(--om-orange);
 }
 
 /* ---------- Form ---------- */
 .form-input {
-  background: #fff;
-  color: var(--om-ink);
-  border: 1px solid rgba(17, 17, 17, 0.18);
-}
-
-.form-input::placeholder {
-  color: #8a8a8a;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--om-frame);
+  border-radius: 2px;
 }
 
 .form-input:focus {
-  background: #fff;
   border-color: var(--om-orange);
   box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.18);
-}
-
-.form-input option {
-  background: #fff;
-  color: var(--om-ink);
 }
 
 .form-notice {
   margin: 4px 0 0;
   padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 122, 0, 0.5);
-  background: rgba(255, 122, 0, 0.08);
-  color: var(--om-orange-deep);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 122, 0, 0.6);
+  background: rgba(255, 122, 0, 0.1);
+  color: #FFB066;
   font-size: 14px;
   text-align: center;
-}
-
-/* ---------- Footer ---------- */
-.footer {
-  background: rgba(255, 255, 255, 0.95);
-  border-top: 1px solid var(--om-line);
-}
-
-.footer-links a:hover {
-  color: var(--om-orange-deep);
 }
 
 /* ---------- Calls to action: APK download first, waiting list second ---------- */
